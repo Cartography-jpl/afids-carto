@@ -13,7 +13,7 @@
 #include "carto/cartoClassUtils.h"
 #include "carto/ibishelper.h"
 
-void zmabend();
+void zmabend(char* message);
 
 /***********************************************/
 CLASS* CARTOCLASS_getClass()

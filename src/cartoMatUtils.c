@@ -107,7 +107,7 @@ void insert_seg( int jj, int * ccount, double * p4max, double xbig, double ybig,
    int ccdel[VORMAXPOLY];
    int i,k,tcross,tdelete,srong,niter,iter,kmin=0,kc,kcmin=0,whch,irep;
    int ptr,z12,lcross,sccx[10],srl[10];
-   double xm,ym,xbisv,ybisv,xbis,ybis,tw[2],xzprod();
+   double xm,ym,xbisv,ybisv,xbis,ybis,tw[2];
    double xcr,ycr,ccrad,pmax,z2min=0,rat;
    double z1,z2=0,sx[10],sy[10],dmin,px,py,dot,hyp,dist,thet,dx,dy;
    
@@ -294,7 +294,6 @@ void thiessen( int npoints, int * nlinret, double reject, double skinny, int abe
    int t0,t1,t2,t3,tt3,tt,h12,h123,l,triptr,ttptr,ccount,temp;
    double dx,dy,dx2,dist2,xlink,ylink,low1,low2,upp1,upp2,tstarea,diam;
    double tw[2],p4max,xbig,ybig,xjbig,yjbig;
-   double triarea();
 
    bgg = 0; bggset = -1;
    
