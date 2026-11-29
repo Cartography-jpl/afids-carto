@@ -3,6 +3,9 @@
 
 AC_DEFUN([AFIDS_COMMON],[
 AC_REQUIRE([AC_CONFIG_AUX_DIR_DEFAULT])
+# Hoisted: AM_INIT_AUTOMAKE below expands it, and LT_INIT requires it
+# (else autoconf warns "AC_PROG_AWK was expanded before it was required").
+AC_REQUIRE([AC_PROG_AWK])
 AC_REQUIRE([AC_PROG_CC])
 AC_REQUIRE([AC_F77_LIBRARY_LDFLAGS])
 AC_REQUIRE([AC_PROG_FC])
@@ -12,12 +15,16 @@ AC_REQUIRE([AC_PROG_FC])
 # but apparently hasn't been fixed. We work around this by checking if
 # the CXX program is actually on the system.
 AC_REQUIRE([AC_PROG_CXX])
+# Only the program, the first word: AC_PROG_CXX may have added a flag
+# (e.g. "-std=gnu++11"), so with CXX given as a full path the file test
+# failed and the configure stopped.
+afids_cxx_prog=${CXX%% *}
 # First check for CXX directly, in case the file path was given
-if test -f "$CXX" && test -x "$CXX"; then
+if test -f "$afids_cxx_prog" && test -x "$afids_cxx_prog"; then
     HAVE_CXX=yes
 else
    # Then check on path
-   AC_CHECK_PROG(HAVE_CXX, $CXX, yes, no)
+   AC_CHECK_PROG(HAVE_CXX, $afids_cxx_prog, yes, no)
 fi
 if test "$HAVE_CXX" = "no"; then
    AC_MSG_ERROR([Could not find a c++ compiler]);
@@ -119,20 +126,27 @@ AM_CONDITIONAL([HAVE_GCC], [test "$GCC" = yes])
 AM_CONDITIONAL([HAVE_G77], [test `expr "${F77}" : '.*g77'` != "0"])
 
 #=================================================================
-# Add prefix, THIRDPARTY, and /opt/afids_support for pkgconfig file
+# Add prefix, THIRDPARTY, and /opt/afids_support for pkgconfig file.
+# In a conda package build, use only prefix and the host environment
+# $PREFIX, so we don't pick up anything outside of the conda environment
+# (see AFIDS_SEARCH_DIRS).
 #=================================================================
 
 PKG_PROG_PKG_CONFIG
+AFIDS_SEARCH_DIRS
 
-if test "x$THIRDPARTY" = x -o "$THIRDPARTY" = "build" -o "$THIRDPARTY" = "build_needed"; then
+if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+  pkg_extra_path=\${prefix}/lib/pkgconfig:$PREFIX/lib/pkgconfig
+  geocal_support_path=${prefix}
+elif test "x$THIRDPARTY" = x -o "$THIRDPARTY" = "build" -o "$THIRDPARTY" = "build_needed"; then
   pkg_extra_path=\${prefix}/lib/pkgconfig:/opt/afids_support/lib/pkgconfig
   geocal_support_path=${prefix}
 else
   pkg_extra_path=\${prefix}/lib/pkgconfig:$THIRDPARTY/lib/pkgconfig:/opt/afids_support/lib/pkgconfig
   geocal_support_path=$THIRDPARTY
 fi
-if test "x$CONDA_PREFIX" != x; then
-   pkg_extra_path=$CONDA_PREFIX/lib/pkgconfig:${pkg_extra_path}
+if test "x$afids_conda_prefix" != x; then
+   pkg_extra_path=$afids_conda_prefix/lib/pkgconfig:${pkg_extra_path}
 fi
 if test "x$PKG_CONFIG_PATH" = x; then
   PKG_CONFIG_PATH=$pkg_extra_path

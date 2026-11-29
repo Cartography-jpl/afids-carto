@@ -761,7 +761,6 @@ am__tar
 AMTAR
 am__leading_dot
 SET_MAKE
-AWK
 mkdir_p
 MKDIR_P
 INSTALL_STRIP_PROGRAM
@@ -810,6 +809,7 @@ CPPFLAGS
 LDFLAGS
 CFLAGS
 CC
+AWK
 target_alias
 host_alias
 build_alias
@@ -3219,6 +3219,54 @@ ac_compiler_gnu=$ac_cv_c_compiler_gnu
 
 
 
+
+for ac_prog in gawk mawk nawk awk
+do
+  # Extract the first word of "$ac_prog", so it can be a program name with args.
+set dummy $ac_prog; ac_word=$2
+{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for $ac_word" >&5
+printf %s "checking for $ac_word... " >&6; }
+if test ${ac_cv_prog_AWK+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) if test -n "$AWK"; then
+  ac_cv_prog_AWK="$AWK" # Let the user override the test.
+else
+as_save_IFS=$IFS; IFS=$PATH_SEPARATOR
+for as_dir in $PATH
+do
+  IFS=$as_save_IFS
+  case $as_dir in #(((
+    '') as_dir=./ ;;
+    */) ;;
+    *) as_dir=$as_dir/ ;;
+  esac
+    for ac_exec_ext in '' $ac_executable_extensions; do
+  if as_fn_executable_p "$as_dir$ac_word$ac_exec_ext"; then
+    ac_cv_prog_AWK="$ac_prog"
+    printf "%s\n" "$as_me:${as_lineno-$LINENO}: found $as_dir$ac_word$ac_exec_ext" >&5
+    break 2
+  fi
+done
+  done
+IFS=$as_save_IFS
+
+fi ;;
+esac
+fi
+AWK=$ac_cv_prog_AWK
+if test -n "$AWK"; then
+  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $AWK" >&5
+printf "%s\n" "$AWK" >&6; }
+else
+  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
+printf "%s\n" "no" >&6; }
+fi
+
+
+  test -n "$AWK" && break
+done
 
 
 
@@ -6134,54 +6182,6 @@ fi
 fi
 { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $MKDIR_P" >&5
 printf "%s\n" "$MKDIR_P" >&6; }
-
-for ac_prog in gawk mawk nawk awk
-do
-  # Extract the first word of "$ac_prog", so it can be a program name with args.
-set dummy $ac_prog; ac_word=$2
-{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for $ac_word" >&5
-printf %s "checking for $ac_word... " >&6; }
-if test ${ac_cv_prog_AWK+y}
-then :
-  printf %s "(cached) " >&6
-else case e in #(
-  e) if test -n "$AWK"; then
-  ac_cv_prog_AWK="$AWK" # Let the user override the test.
-else
-as_save_IFS=$IFS; IFS=$PATH_SEPARATOR
-for as_dir in $PATH
-do
-  IFS=$as_save_IFS
-  case $as_dir in #(((
-    '') as_dir=./ ;;
-    */) ;;
-    *) as_dir=$as_dir/ ;;
-  esac
-    for ac_exec_ext in '' $ac_executable_extensions; do
-  if as_fn_executable_p "$as_dir$ac_word$ac_exec_ext"; then
-    ac_cv_prog_AWK="$ac_prog"
-    printf "%s\n" "$as_me:${as_lineno-$LINENO}: found $as_dir$ac_word$ac_exec_ext" >&5
-    break 2
-  fi
-done
-  done
-IFS=$as_save_IFS
-
-fi ;;
-esac
-fi
-AWK=$ac_cv_prog_AWK
-if test -n "$AWK"; then
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $AWK" >&5
-printf "%s\n" "$AWK" >&6; }
-else
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
-printf "%s\n" "no" >&6; }
-fi
-
-
-  test -n "$AWK" && break
-done
 
 { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking whether ${MAKE-make} sets \$(MAKE)" >&5
 printf %s "checking whether ${MAKE-make} sets \$(MAKE)... " >&6; }
@@ -10748,6 +10748,9 @@ printf "%s\n" "$ac_cv_path_EGREP_TRADITIONAL" >&6; }
 
 
 
+# Hoisted: AM_INIT_AUTOMAKE below expands it, and LT_INIT requires it
+# (else autoconf warns "AC_PROG_AWK was expanded before it was required").
+
 
 
 
@@ -10757,13 +10760,17 @@ printf "%s\n" "$ac_cv_path_EGREP_TRADITIONAL" >&6; }
 # but apparently hasn't been fixed. We work around this by checking if
 # the CXX program is actually on the system.
 
+# Only the program, the first word: AC_PROG_CXX may have added a flag
+# (e.g. "-std=gnu++11"), so with CXX given as a full path the file test
+# failed and the configure stopped.
+afids_cxx_prog=${CXX%% *}
 # First check for CXX directly, in case the file path was given
-if test -f "$CXX" && test -x "$CXX"; then
+if test -f "$afids_cxx_prog" && test -x "$afids_cxx_prog"; then
     HAVE_CXX=yes
 else
    # Then check on path
-   # Extract the first word of "$CXX", so it can be a program name with args.
-set dummy $CXX; ac_word=$2
+   # Extract the first word of "$afids_cxx_prog", so it can be a program name with args.
+set dummy $afids_cxx_prog; ac_word=$2
 { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for $ac_word" >&5
 printf %s "checking for $ac_word... " >&6; }
 if test ${ac_cv_prog_HAVE_CXX+y}
@@ -30264,9 +30271,24 @@ then :
   enableval=$enable_debug; if test "$enableval" = yes; then
   { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: yes" >&5
 printf "%s\n" "yes" >&6; }
-  if test "x$CONDA_PREFIX" != x; then
-    CXXFLAGS="$DEBUG_CXXFLAGS"
+  # Use conda's debug flags when its compiler activation set them. A
+  # conda env without the activation (e.g. plain gcc/gxx packages) has
+  # CONDA_PREFIX but no DEBUG_CXXFLAGS, and would otherwise get no
+  # debug flags at all, so fall back to the gcc flags below.
+  #
+  # conda's activation also puts "-DNDEBUG -D_FORTIFY_SOURCE=2 -O2" in
+  # CPPFLAGS, and -DNDEBUG would turn off assert() in library headers.
+  # So use its DEBUG_CPPFLAGS instead (the same
+  # without -DNDEBUG, and -Og for -O2), or drop -DNDEBUG if those aren't
+  # set. -DBZ_DEBUG turns on Blitz's bounds checks, as in the gcc branch.
+  if test "x$CONDA_PREFIX" != x && test "x$DEBUG_CXXFLAGS" != x; then
+    CXXFLAGS="$DEBUG_CXXFLAGS -DBZ_DEBUG"
     CFLAGS="$DEBUG_CFLAGS"
+    if test "x$DEBUG_CPPFLAGS" != x; then
+      CPPFLAGS="$DEBUG_CPPFLAGS"
+    else
+      CPPFLAGS=`echo " $CPPFLAGS " | sed -e 's/ -DNDEBUG / /g' -e 's/^ //' -e 's/ $//'`
+    fi
 # There are some legitimate uses of mve in p1 that appear to violate the
 # bounds-check. This is because arrays are passed into fortran that have
 # negative indicies, which is allowed in fortran. So turn off the bound-check
@@ -30286,9 +30308,6 @@ else case e in #(
   e) { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
 printf "%s\n" "no" >&6; }
  enable_debug=no
-
-printf "%s\n" "#define BOOST_DISABLE_ASSERTS /**/" >>confdefs.h
-
  if test "$enable_code_coverage" = yes; then
    CXXFLAGS="-g -Wall"
    CFLAGS="-g -Wall"
@@ -32748,7 +32767,10 @@ fi
 
 
 #=================================================================
-# Add prefix, THIRDPARTY, and /opt/afids_support for pkgconfig file
+# Add prefix, THIRDPARTY, and /opt/afids_support for pkgconfig file.
+# In a conda package build, use only prefix and the host environment
+# $PREFIX, so we don't pick up anything outside of the conda environment
+# (see AFIDS_SEARCH_DIRS).
 #=================================================================
 
 
@@ -32884,15 +32906,27 @@ printf "%s\n" "no" >&6; }
 	fi
 fi
 
-if test "x$THIRDPARTY" = x -o "$THIRDPARTY" = "build" -o "$THIRDPARTY" = "build_needed"; then
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY "
+  fi
+
+
+if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+  pkg_extra_path=\${prefix}/lib/pkgconfig:$PREFIX/lib/pkgconfig
+  geocal_support_path=${prefix}
+elif test "x$THIRDPARTY" = x -o "$THIRDPARTY" = "build" -o "$THIRDPARTY" = "build_needed"; then
   pkg_extra_path=\${prefix}/lib/pkgconfig:/opt/afids_support/lib/pkgconfig
   geocal_support_path=${prefix}
 else
   pkg_extra_path=\${prefix}/lib/pkgconfig:$THIRDPARTY/lib/pkgconfig:/opt/afids_support/lib/pkgconfig
   geocal_support_path=$THIRDPARTY
 fi
-if test "x$CONDA_PREFIX" != x; then
-   pkg_extra_path=$CONDA_PREFIX/lib/pkgconfig:${pkg_extra_path}
+if test "x$afids_conda_prefix" != x; then
+   pkg_extra_path=$afids_conda_prefix/lib/pkgconfig:${pkg_extra_path}
 fi
 if test "x$PKG_CONFIG_PATH" = x; then
   PKG_CONFIG_PATH=$pkg_extra_path
@@ -33108,7 +33142,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/vicar_rtl/zvproto.h" && test -r "$ac_path_tmp/include/vicar_rtl/zvproto.h"; then
           VICAR_RTL_PREFIX=$ac_path_tmp
           VICAR_RTL_CFLAGS="-I$ac_path_tmp/include/vicar_rtl/"
@@ -33120,12 +33163,20 @@ fi
              VICAR_RTL_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lvicar_rtl"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libvicar_rtl.a"; then
+             VICAR_RTL_LIBS="-L$ac_path_tmp/lib/ -lvicar_rtl"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libvicar_rtl.so"; then
              VICAR_RTL_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lvicar_rtl"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libvicar_rtl.dylib"; then
              VICAR_RTL_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lvicar_rtl"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libvicar_rtl.a"; then
+             VICAR_RTL_LIBS="-L$ac_path_tmp/lib64/ -lvicar_rtl"
              succeeded=yes
              break;
           fi
@@ -33358,7 +33409,16 @@ fi
      fi
   fi
   if test "$succeeded" = "no"; then
-     for ac_path_tmp in $prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw ; do
+
+  if test "x$CONDA_BUILD" != x && test "x$PREFIX" != x; then
+     afids_conda_prefix="$PREFIX"
+     afids_search_dirs="$prefix $PREFIX"
+  else
+     afids_conda_prefix="$CONDA_PREFIX"
+     afids_search_dirs="$prefix $CONDA_PREFIX $THIRDPARTY /opt/afids_support /opt/afids /usr /usr/local /opt /opt/local /opt/local/lib/hdfeos5 /sw"
+  fi
+
+     for ac_path_tmp in $afids_search_dirs ; do
        if test -e "$ac_path_tmp/include/gsl/gsl_blas.h" && test -r "$ac_path_tmp/include/gsl/gsl_blas.h"; then
           GSL_PREFIX=$ac_path_tmp
           GSL_CFLAGS="-I$ac_path_tmp/include/"
@@ -33370,12 +33430,20 @@ fi
              GSL_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgsl -lgslcblas"
              succeeded=yes
              break;
+          elif test -e "$ac_path_tmp/lib/libgsl.a"; then
+             GSL_LIBS="-L$ac_path_tmp/lib/ -lgsl -lgslcblas"
+             succeeded=yes
+             break;
           elif test -e "$ac_path_tmp/lib64/libgsl.so"; then
              GSL_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgsl -lgslcblas"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgsl.dylib"; then
              GSL_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgsl -lgslcblas"
+             succeeded=yes
+             break;
+          elif test -e "$ac_path_tmp/lib64/libgsl.a"; then
+             GSL_LIBS="-L$ac_path_tmp/lib64/ -lgsl -lgslcblas"
              succeeded=yes
              break;
           fi
