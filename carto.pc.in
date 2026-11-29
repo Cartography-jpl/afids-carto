@@ -7,6 +7,6 @@ Name: carto
 Description: Carto library
 Version: @VERSION@
 Requires: vicar-rtl gsl
-Libs: -Wl,-rpath,${libdir} -L${libdir} -lcarto
+Libs: -L${libdir} -lcarto
 Cflags: -I${includedir}/carto -I${includedir}
 
