@@ -40,13 +40,13 @@ if test "x$want_hdfeos" = "xyes"; then
             HDFEOS_CFLAGS="-I$srcdir/hdfeos/external/HDF-EOS/v2.19/include"
             succeeded=yes
         elif test "$ac_hdfeos_path" != ""; then
-            HDFEOS_LIBS="-R$ac_hdfeos_path/lib -L$ac_hdfeos_path/lib -lhdfeos -lGctp"
+            HDFEOS_LIBS="-Wl,-rpath,$ac_hdfeos_path/lib -L$ac_hdfeos_path/lib -lhdfeos -lGctp"
             HDFEOS_CFLAGS="-I$ac_hdfeos_path/include/hdfeos"
             succeeded=yes
         else
   	    if test "x$CONDA_PREFIX" != x; then
 	       if test -e "$CONDA_PREFIX/include/HdfEosDef.h"; then
-                  HDFEOS_LIBS="-R$CONDA_PREFIX/lib -L$CONDA_PREFIX/lib -lhdfeos -lGctp"
+                  HDFEOS_LIBS="-Wl,-rpath,$CONDA_PREFIX/lib -L$CONDA_PREFIX/lib -lhdfeos -lGctp"
                   HDFEOS_CFLAGS="-I$CONDA_PREFIX/include"
                   succeeded=yes
 	       fi

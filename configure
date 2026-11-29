@@ -33018,13 +33018,13 @@ printf %s "checking for VICAR RTL library... " >&6; }
 	    VICMAIN_FOR_LOCATION="$srcdir/vicar_rtl/rtl/inc/VICMAIN_FOR"
             succeeded=yes
         elif test "$ac_vicar_rtl_path" != ""; then
-            VICAR_RTL_LIBS="-R$ac_vicar_rtl_path/lib -L$ac_vicar_rtl_path/lib -lvicar_rtl \$(CURSES_LIB) \$(FLIBS)"
+            VICAR_RTL_LIBS="-Wl,-rpath,$ac_vicar_rtl_path/lib -L$ac_vicar_rtl_path/lib -lvicar_rtl \$(CURSES_LIB) \$(FLIBS)"
             VICAR_RTL_CFLAGS="-I$ac_vicar_rtl_path/include/vicar_rtl"
 	    VICMAIN_FOR_LOCATION="$ac_vicar_rtl_path/include/vicar_rtl/VICMAIN_FOR"
             succeeded=yes
         else
 	    if test "$V2OLB" != ""; then
-	      VICAR_RTL_LIBS="-R$V2OLB -L$V2OLB -lrtl"
+	      VICAR_RTL_LIBS="-Wl,-rpath,$V2OLB -L$V2OLB -lrtl"
 	      VICAR_RTL_CFLAGS="-I$V2INC"
 	      VICAR_RTL_PREFIX="$V2TOP"
 	      VICMAIN_FOR_LOCATION="$V2INC/vicmain_for.fin"
@@ -33113,19 +33113,19 @@ fi
           VICAR_RTL_PREFIX=$ac_path_tmp
           VICAR_RTL_CFLAGS="-I$ac_path_tmp/include/vicar_rtl/"
           if test -e "$ac_path_tmp/lib/libvicar_rtl.so"; then
-             VICAR_RTL_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lvicar_rtl"
+             VICAR_RTL_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lvicar_rtl"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libvicar_rtl.dylib"; then
-             VICAR_RTL_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lvicar_rtl"
+             VICAR_RTL_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lvicar_rtl"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libvicar_rtl.so"; then
-             VICAR_RTL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lvicar_rtl"
+             VICAR_RTL_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lvicar_rtl"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libvicar_rtl.dylib"; then
-             VICAR_RTL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lvicar_rtl"
+             VICAR_RTL_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lvicar_rtl"
              succeeded=yes
              break;
           fi
@@ -33363,19 +33363,19 @@ fi
           GSL_PREFIX=$ac_path_tmp
           GSL_CFLAGS="-I$ac_path_tmp/include/"
           if test -e "$ac_path_tmp/lib/libgsl.so"; then
-             GSL_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgsl -lgslcblas"
+             GSL_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgsl -lgslcblas"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib/libgsl.dylib"; then
-             GSL_LIBS="-R$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgsl -lgslcblas"
+             GSL_LIBS="-Wl,-rpath,$ac_path_tmp/lib/ -L$ac_path_tmp/lib/ -lgsl -lgslcblas"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgsl.so"; then
-             GSL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgsl -lgslcblas"
+             GSL_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgsl -lgslcblas"
              succeeded=yes
              break;
           elif test -e "$ac_path_tmp/lib64/libgsl.dylib"; then
-             GSL_LIBS="-R$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgsl -lgslcblas"
+             GSL_LIBS="-Wl,-rpath,$ac_path_tmp/lib64/ -L$ac_path_tmp/lib64/ -lgsl -lgslcblas"
              succeeded=yes
              break;
           fi

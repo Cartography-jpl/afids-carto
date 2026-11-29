@@ -36,11 +36,11 @@ if test "x$want_spice" = "xyes"; then
         AC_MSG_CHECKING([for SPICE library])
         succeeded=no
         if test "$build_spice" == "yes"; then
-            SPICE_LIBS="-R$ac_spice_path/lib -L$ac_spice_path/lib -lcspice"
+            SPICE_LIBS="-Wl,-rpath,$ac_spice_path/lib -L$ac_spice_path/lib -lcspice"
             SPICE_CFLAGS="-I$srcdir/spice/cspice/incude"
             succeeded=yes
         elif test "$ac_spice_path" != ""; then
-            SPICE_LIBS="-R$ac_spice_path/lib -L$ac_spice_path/lib -lcspice"
+            SPICE_LIBS="-Wl,-rpath,$ac_spice_path/lib -L$ac_spice_path/lib -lcspice"
             SPICE_CFLAGS="-I$ac_spice_path/include"
             succeeded=yes
         else
@@ -50,7 +50,7 @@ if test "x$want_spice" = "xyes"; then
 	if test "$succeeded" != "yes" -a "x$build_needed_spice" == "xyes" ; then
             build_spice="yes"
             ac_spice_path="\${prefix}"
-            SPICE_LIBS="-R$ac_spice_path/lib -L$ac_spice_path/lib -lcspice"
+            SPICE_LIBS="-Wl,-rpath,$ac_spice_path/lib -L$ac_spice_path/lib -lcspice"
             SPICE_CFLAGS="-I$srcdir/spice/cspice/incude"
             succeeded=yes
         fi
